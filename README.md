@@ -17,3 +17,20 @@ GPT 小姐的 Q 版半身动画形象。保留网站原设的银白发、紫瞳�
 - 原角色： [ZipZipPipe](https://www.bilibili.com/opus/1238613841710940181)
 - Q 版造型参考： [CrossPet / lokicorvus](https://genderswapai.com/ai-gijinka/gpt/desktop-pet)
 - 本项目修改：半身构图、动作生成与整理、透明图集、视频补帧。美术与其演绎素材按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 整理，非商业使用，保留署名，演绎作品以相同方式共享。
+
+## 下载与使用
+
+- 只想看效果：打开 [GIF 预览](preview.gif) 或 [48 fps 视频](motion-reference-48fps.mp4)。
+- 要用作自定义小人：下载 [sprite-sheet.png](sprite-sheet.png)，在支持 ChatGPT Pet v2 的自定义小人入口中使用原尺寸透明 PNG；不要上传 GIF 或 MP4。
+- 要改动作：解压 [源帧包](source-frames.zip)，在原有格子里替换动作。发布前运行下方校验，再用实际头像大小检查眨眼、挥手与循环接缝。PNG 图集规则见 [格式说明](SPRITE-FORMAT.md)。
+
+## 校验图集
+
+需要 Python 3 和 Pillow。从仓库根目录运行：
+
+```sh
+python -m pip install Pillow
+python validate_sprite.py sprite-sheet.png
+```
+
+会检查文件大小、格式、尺寸、透明通道和每行动作帧的分布。动作是否自然仍需看预览，脚本不能替代肉眼检查。
